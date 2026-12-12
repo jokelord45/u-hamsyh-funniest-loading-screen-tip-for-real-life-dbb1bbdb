@@ -9,9 +9,12 @@ and an inbox that refills itself overnight.
 
 from pathlib import Path
 
+# Second pass: name the save point explicitly -- "no save point" is the
+# loading-screen phrase that makes the adult-life list sting, and it keeps
+# the tip to one sentence inside the word gate.
 TIP = (
-    "Tip: press any key to continue; the laundry chair is full, "
-    "rent is due, and your inbox just respawned."
+    "Tip: press any key to continue; no save point, the laundry chair "
+    "is full, rent is due, and your inbox just respawned."
 )
 
 MAX_WORDS = 25
