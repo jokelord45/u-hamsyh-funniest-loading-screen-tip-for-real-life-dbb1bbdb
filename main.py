@@ -1,26 +1,45 @@
 #!/usr/bin/env python3
-"""Write one loading-screen tip for surviving everyday adult life."""
+"""Emit a single loading-screen tip about surviving adult life.
 
-import os
+The tip borrows the fake-helpful voice of a game loading screen
+("press any key to continue") and lands it on three instantly
+recognisable adult-life respawns: the laundry chair, rent day,
+and an inbox that refills itself overnight.
+"""
 
-LINE = (
-    "Tip: nobody knows what they're doing; adulthood is paying rent "
-    "on time and moving laundry from the bed to the chair."
+from pathlib import Path
+
+TIP = (
+    "Tip: press any key to continue; the laundry chair is full, "
+    "rent is due, and your inbox just respawned."
 )
+
+MAX_WORDS = 25
+MAX_CHARS = 160
+
+
+def check(tip: str) -> None:
+    words = tip.split()
+    if not 1 <= len(words) <= MAX_WORDS:
+        raise ValueError(f"tip has {len(words)} words, limit is {MAX_WORDS}")
+    if not 1 <= len(tip) <= MAX_CHARS:
+        raise ValueError(f"tip has {len(tip)} characters, limit is {MAX_CHARS}")
+    if tip.count(".") != 1 or not tip.endswith("."):
+        raise ValueError("tip must be a single sentence")
+
+
+def destination() -> Path:
+    output = Path("/output")
+    try:
+        output.mkdir(parents=True, exist_ok=True)
+        return output / "entry.txt"
+    except OSError:
+        return Path("entry.txt")
 
 
 def main() -> None:
-    assert len(LINE.split()) <= 25, len(LINE.split())
-    assert len(LINE) <= 160, len(LINE)
-    out_dir = "/output"
-    try:
-        os.makedirs(out_dir, exist_ok=True)
-        path = os.path.join(out_dir, "entry.txt")
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write(LINE + "\n")
-    except OSError:
-        with open("entry.txt", "w", encoding="utf-8") as fh:
-            fh.write(LINE + "\n")
+    check(TIP)
+    destination().write_text(TIP + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
